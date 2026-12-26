@@ -104,8 +104,9 @@ footer{border-top:1px solid var(--line);padding:16px;text-align:center;font-size
     let html = '<table><thead><tr><th>RANK</th><th>OBSERVER</th><th class="num">VAULTS</th><th class="num">RELICS</th><th class="num">FOUND</th><th class="score">SCORE</th></tr></thead><tbody>';
     data.forEach((row, i)=>{
       const isYou = myCodename && row.codename === myCodename;
+      const displayName = (row.codename && row.codename !== 'null') ? row.codename : 'UNNAMED OBSERVER';
       const rankCell = i < 3 ? `<span class="rank top">${medals[i]}</span>` : `<span class="rank">#${i+1}</span>`;
-      html += `<tr><td>${rankCell}</td><td class="codename${isYou?' you':''}">${row.codename}${isYou?' ← YOU':''}</td><td class="num">${row.vaults}</td><td class="num">${row.relics}</td><td class="num">${row.discoveries}</td><td class="score">${row.total_score}</td></tr>`;
+      html += `<tr><td>${rankCell}</td><td class="codename${isYou?' you':''}">${displayName}${isYou?' ← YOU':''}</td><td class="num">${row.vaults}</td><td class="num">${row.relics}</td><td class="num">${row.discoveries}</td><td class="score">${row.total_score}</td></tr>`;
     });
     board.innerHTML = html + '</tbody></table>';
   } catch(e){
